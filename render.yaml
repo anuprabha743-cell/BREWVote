@@ -1,7 +1,8 @@
 services:
   - type: web
-    name: brewvote-api
+    name: brewvote-api-prod
     runtime: node
+    plan: free
     rootDir: backend
     buildCommand: npm ci
     startCommand: npm start
@@ -16,7 +17,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CLIENT_URL
-        sync: false
+        value: https://brewvote.onrender.com
 
   - type: web
     name: brewvote
@@ -32,4 +33,4 @@ services:
       - key: NODE_VERSION
         value: 22.14.0
       - key: VITE_API_URL
-        sync: false
+        value: https://brewvote-api-prod.onrender.com/api
