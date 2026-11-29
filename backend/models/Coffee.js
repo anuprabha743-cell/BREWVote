@@ -39,6 +39,8 @@ const coffeeSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+coffeeSchema.index({ createdAt: -1 });
+
 const Coffee = mongoose.model("Coffee", coffeeSchema);
 
 export default Coffee;
